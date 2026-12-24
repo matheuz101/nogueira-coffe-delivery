@@ -15,7 +15,6 @@ Site de delivery de uma **cafeteria fictícia**, criado para fins de estudo com 
 - **Busca de produtos** e janela com os detalhes de cada item
 - **Carrinho** com controle de quantidade e total, salvo no navegador
 - **Endereço de entrega** salvo durante a sessão
-- **Exportação dos pedidos** finalizados em um arquivo JSON
 - **Meus pedidos**, com recibo e opção de pedir novamente
 - **Acompanhamento de entrega** com o andamento do pedido
 - Telas de **login**, **cadastro** e **perfil**

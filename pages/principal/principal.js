@@ -214,8 +214,6 @@ document.addEventListener('click', function (evento) {
         const id = botao.dataset.productId;
         alterarQuantidade(id, (carrinho[id] || 0) + 1);
         abrirPainel(painelCarrinho, botao);
-    } else if (botao.classList.contains('botao-json')) {
-        exportarPedidos();
     } else if (botao.dataset.action === 'checkout') {
         registrarPedido();
     }
@@ -338,43 +336,5 @@ function registrarPedido() {
         delete carrinho[id];
     });
     atualizarCarrinho();
-    avisoCarrinho.textContent = 'Pedido salvo. Você já pode montar outro pedido ou exportar todos pelo botão JSON.';
-}
-
-function exportarPedidos() {
-    let pedidos;
-
-    try {
-        pedidos = lerPedidosSalvos();
-    } catch {
-        avisoCarrinho.textContent = 'Não foi possível ler os pedidos salvos neste navegador.';
-        return;
-    }
-
-    if (pedidos.length === 0) {
-        avisoCarrinho.textContent = 'Ainda não há pedidos para exportar.';
-        return;
-    }
-
-    const arquivo = new Blob(
-        [JSON.stringify(pedidos, null, 4)],
-        { type: 'application/json' }
-    );
-
-    const url = URL.createObjectURL(arquivo);
-    const link = document.createElement('a');
-
-    link.href = url;
-    link.download = 'pedidos.json';
-    document.body.append(link);
-    link.click();
-    link.remove();
-
-    window.setTimeout(function () {
-        URL.revokeObjectURL(url);
-    }, 1000);
-
-    avisoCarrinho.textContent = pedidos.length === 1
-        ? '1 pedido exportado no arquivo pedidos.json.'
-        : `${pedidos.length} pedidos exportados no arquivo pedidos.json.`;
+    avisoCarrinho.textContent = 'Pedido salvo. Você já pode montar outro pedido.';
 }
