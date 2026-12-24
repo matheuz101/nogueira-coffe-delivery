@@ -184,7 +184,7 @@ function atualizarCarrinho() {
     botaoCarrinho.setAttribute('aria-label', `Abrir carrinho, ${quantidadeTotal} ${rotulo}`);
 
     try {
-        localStorage.setItem(chaveCarrinho, JSON.stringify(Object.entries(carrinho)));
+        sessionStorage.setItem(chaveCarrinho, JSON.stringify(Object.entries(carrinho)));
     } catch {
     }
 }
@@ -240,7 +240,7 @@ listaCarrinho.addEventListener('click', function (evento) {
 });
 
 try {
-    const itensSalvos = JSON.parse(localStorage.getItem(chaveCarrinho) || '[]');
+    const itensSalvos = JSON.parse(sessionStorage.getItem(chaveCarrinho) || '[]');
     if (Array.isArray(itensSalvos)) {
         itensSalvos.forEach(function (item) {
             if (!Array.isArray(item)) return;
